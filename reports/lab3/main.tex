@@ -1,0 +1,603 @@
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[a4paper,letterpaper,top=20mm,bottom=20mm,
+left=30mm,right=10mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{textcomp}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{mwe}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage[all]{xy}
+\usepackage[breaklinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{fancyvrb}
+
+\setminted{style = colorful, fontsize = \small}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\titleformat{\section}
+{\normalsize\bfseries}
+{\thesection} {1em}{}
+\titleformat{\subsection}
+{\normalsize\bfseries}
+{\thesubsection} {1em}{}
+\titleformat{\subsubsection}
+{\normalsize\bfseries}
+{\thesubsection} {1em}{}
+
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{1.25cm}
+\usepackage{indentfirst}
+
+\begin{document}
+\newpage\thispagestyle{empty}
+\begin{center}
+	МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+	РОССИЙСКОЙ ФЕДЕРАЦИИ
+	ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ\\
+	ОБРАЗОВАТЕЛЬНОЕ
+	УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+	«ВЯТСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»\\
+	Институт математики и информационных систем\\
+	Факультет автоматики и вычислительной техники\\
+	Кафедра электронных вычислительных машин
+\end{center}
+\vspace{30mm}
+
+\begin{center}
+	Отчёт по лабораторной работе №3\\
+	по дисциплине\\
+	<<Программирование>>\\
+\end{center}
+\vspace{40mm}
+
+\noindent
+\begin{tabular}{l r}
+
+	Выполнил студент гр. ИВТб-1304-06-00
+	\hspace{15mm} \rule[-1mm]{30mm}{0.15mm}\,/Княжев Т. А./ \\
+
+
+	Проверил доцент кафедры ЭВМ \hfill
+	\rule[-1mm]{30mm}{0.15mm}\,/Баташев П. А./
+\end{tabular}
+
+\vfill
+\begin{center}
+	Киров\\
+	2026
+\end{center}
+
+\newpage\thispagestyle{empty}
+
+\section{Цель}
+Цель лабораторной работы: освоить синтаксис построения процедур и функций, изучить способы передачи данных в подпрограммы, получить навыки организации минимального пользовательского интерфейса.
+
+\section{Задания:}
+\begin{enumerate}
+\item[1.] Реализовать программу вычисления площади фигуры, ограниченной заданной кривой и осью OX (в положительной части по оси OY).
+
+\item[2.] Вычислить определенный интеграл с помощью численного метода трапеций.
+
+\item[3.] Пределы и шаг интегрирования вводятся пользователем.
+
+\item[4.] Требуется реализовать возможность оценки погрешности полученного результата (вычисление точного значения интеграла).
+
+\item[5.] Взаимодействие с пользователем должно осуществляться посредством case-меню с контролем корректности выполнения операций
+Меню обязательно должно включать пункты:\\
+- ввод пределов интегрирования;\\
+- ввод шага интегрирования;\\
+- вывод информации о функции и корне;\\
+- численный расчёт заданным методом;\\
+- расчёт точного значения;\\
+- оценка абсолютной и относительной погрешности;\\
+- выход из программы.
+
+\item[6.]  Необходимо использовать подпрограммы там, где это целесообразно.
+    
+\end{enumerate}
+
+\section{Решение:}
+
+\subsection[short]{Основная программа}
+Схема алгоритма основной программы представлена на Рисунке 1.\\
+Исходный код представлен в Приложении A1.
+
+
+\begingroup
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.15}\normalsize
+\begin{center}
+\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{task1.png}
+
+\newpage
+\end{center}
+\endgroup
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task2.png}
+Рисунок 1 - Схема алгоритма основной программы.
+\newpage
+\end{center}
+
+\subsection[short]{Функция f}
+Схема алгоритма функции f представлена на Рисунке 2.\\
+Исходный код представлен в Приложении A1.
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task4.png}
+
+Рисунок 2 - Схема алгоритма функции f.
+
+\newpage
+\end{center}
+
+\subsection[short]{Функция F}
+Схема алгоритма функции F представлена на Рисунке 3.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task5.png}
+
+Рисунок 3 - Схема алгоритма функции F.
+\newpage
+\end{center}
+
+\subsection[short]{Функция trapezia}
+Схема алгоритма функции trapezia представлена на Рисунке 4.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task6.png}
+
+Рисунок 4 - Схема алгоритма функции trapezia.
+\newpage
+\end{center}
+
+\subsection[short]{Функция integral}
+Схема алгоритма функции integral представлена на Рисунке 5.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task7.png}
+
+Рисунок 5 - Схема алгоритма функции trapezia.
+\newpage
+\end{center}
+
+\subsection[short]{Функция absoluteError}
+Схема алгоритма функции absoluteError представлена на Рисунке 6.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task8.png}
+
+Рисунок 6 - Схема алгоритма функции absoluteError.
+\newpage
+\end{center}
+
+\subsection[short]{Функция otnositError}
+Схема алгоритма функции absoluteError представлена на Рисунке 7.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task12.png}
+
+Рисунок 7 - Схема алгоритма функции otnositError.
+\newpage
+\end{center}
+
+\subsection[short]{Функция findRoot}
+Схема алгоритма функции findRoot представлена на Рисунке 8.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task9.png}
+
+Рисунок 8 - Схема алгоритма функции findRoot.
+\newpage
+\end{center}
+
+\subsection[short]{Функция Menu}
+Схема алгоритма функции Menu представлена на Рисунке 9.\\
+Исходный код представлен в Приложении A1.
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{task10.png}
+
+Рисунок 9 - Схема алгоритма функции Menu.
+\newpage
+\end{center}
+
+\section*{Общий вывод:}
+В ходе выполнения лабораторной работы были успешно освоен синтаксис построения процедур и функций, изучены способы передачи данных в подпрограммы, получены навыки организации минимального пользовательского интерфейса.
+
+\newpage
+\begin{flushright} \bf Приложения \end{flushright}
+
+\section*{Приложение A1}
+Исходный код основной программы:
+\begin{minted}{c}
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+double f(double x)
+{
+    return 2*x*x*x-2*x*x-x+8;
+}
+
+double F(double x)
+{
+    return x*x*x*x/2.0-2*x*x*x/3.0-x*x/2.0+8*x;
+}
+
+double trapezia(double *a, double *b, double *h)
+{
+    double x1, x2, S;
+    double step;
+    double sum = 0;
+    int n;
+
+    n = (int)((*b - *a) / *h);
+
+    if ((*b - *a) / *h > n)
+    {
+        n = n + 1;
+    }
+
+    step = (*b - *a) / n;
+
+    for (int i = 0; i < n; i++)
+    {
+    x1 = *a + i * step;
+    x2 = *a + (i + 1) * step;
+    S = (f(x1) + f(x2)) / 2.0 * step;
+    sum = sum + S;
+    }
+    return sum;
+}
+
+double integral(double a, double b)
+{
+    return F(b) - F(a);
+}
+
+double absoluteError(double exact, double numerical)
+{
+    double error = exact - numerical;
+    if (error < 0)
+    {
+        error = -error; 
+    }
+    return error;
+}
+
+double otnositError(double exact, double numerical)
+{
+    if (exact == 0)
+    {
+        printf("Относительная погрешность не определена, так как точное значение равно нулю.\n");
+        return -1;
+    }
+
+    double error = absoluteError(exact, numerical);
+
+    if (exact < 0)
+    {
+        exact = -exact;
+    }
+
+    double otnos = error / exact * 100.0;
+
+    return otnos;
+}
+
+double findRoot(void)
+{
+    double left = -2.0;
+    double right = -1.0;
+    double middle;
+
+    while ((right - left)>0.000001)
+    {
+        middle = (left + right)/2.0;
+        if ((f(left)<0 && f(middle)>0)||(f(left)>0 && f(middle)<0))
+        {
+            right = middle;
+        }
+        else
+        {
+            left = middle;
+        }
+    }
+    return middle;
+}
+
+void Menu(int selected, double a, double b, double h, int hasLimits, int hasStep)
+{
+    printf("\033[2J\033[H");
+
+     printf("\n<<<<< Меню >>>>>\n");
+
+        printf("%s 1. Ввод пределов интегрирования\n", selected == 0 ? "->" : "  ");
+        printf("%s 2. Ввод шага\n", selected == 1 ? "->" : "  ");
+        printf("%s 3. Информация о функции\n", selected == 2 ? "->" : "  ");
+        printf("%s 4. Численный расчет интеграла\n", selected == 3 ? "->" : "  ");
+        printf("%s 5. Точный расчет интеграла\n", selected == 4 ? "->" : "  ");
+        printf("%s 6. Оценка погрешности\n", selected == 5 ? "->" : "  ");
+        printf("%s 7. Выход\n", selected == 6 ? "->" : "  ");
+    printf("\n===== Текущие параметры =====\n");
+    if (hasLimits)
+    {
+        printf("Пределы: [%.2f; %.2f]\n", a, b);
+    }
+    else
+    {
+        printf("Пределы: не заданы\n");
+    }
+    if (hasStep)
+    {
+        printf("Шаг: %.4f\n", h);
+    }
+    else
+    {
+        printf("Шаг: не задан\n");
+    }
+}
+
+void clearInput(void)
+{
+    scanf("%*s");
+}
+
+int main(void)
+{
+    int selected = 0;
+    int key; 
+    int running = 1;
+    int hasLimits = 0;
+    int hasStep = 0;
+    double numerical = 0; 
+    double exact = 0; 
+    int hasCalculation = 0;
+    int hasExact = 0;
+    int choice;
+    double a = 0.0, b = 0.0, h = 0.0;
+    double root; 
+    double absError = 0;
+    double otnError = 0; 
+
+    root = findRoot();
+
+    while (running)
+    {
+        Menu(selected, a, b, h, hasLimits, hasStep);
+        
+        key = _getch();
+        if (key == 0 || key == 224)
+        {
+            key = _getch();
+
+            if (key == 72)
+            {
+                selected = selected - 1;
+                if (selected<0)
+                {
+                    selected = 6;
+                }
+                
+            }
+            else if (key == 80)
+            {
+                selected = selected + 1;
+                if (selected>6)
+                {
+                    selected = 0;
+                }
+            }
+        }
+        else if (key == 13)
+        {
+            choice = selected + 1;
+            switch (choice)
+            {
+                case 1:
+                    hasCalculation = 0;
+                    hasExact = 0;
+                    printf("\nВведите пределы интегрирования: ");
+                    
+                    while (_kbhit())
+                    {
+                        _getch();
+                    }
+
+                    if (scanf("%lf %lf", &a, &b) == 2)
+                    {
+                        if (a < root)
+                        {
+                            printf("\nЛевый предел был заменен на %.6f", root);
+                            a = root;
+                        }
+                        if (a >= -10000000 && b <= 10000000 && b >= -10000000 && a <= 10000000)
+                        {
+                            if (b > a)
+                            {
+                                hasLimits = 1;
+                                printf("\na = %f\nb = %f", a, b);
+                            }
+                            else
+                            {
+                                hasLimits = 0;
+                                printf("\nОшибка: Некорректные пределы\n");
+                            }
+                        }
+                        else
+                        {
+                            hasLimits = 0;
+                            printf("\nОшибка: Введите числа от -10000000 до 10000000\n");
+                        }
+                    }
+                    else
+                    {
+                        hasLimits = 0;
+                        clearInput();
+                        printf("\nОшибка: Необходимо ввести 2 числа\n");
+                    }
+
+                    break;
+                    
+                case 2:
+                    hasCalculation = 0;
+                    printf("\nВведите шаг: ");
+
+                    while (_kbhit())
+                    {
+                        _getch();
+                    }
+
+                    if (scanf("%lf", &h) == 1)
+                    {
+                        if (h > 0)
+                        {
+                            hasStep = 1;
+                            printf("\nh = %f\n", h);
+                        }
+                        else
+                        {
+                            hasStep = 0;
+                            printf("\nОшибка: Шаг должен быть больше нуля\n");
+                        }
+                    }
+                    else
+                    {
+                        hasStep = 0;
+                        clearInput();
+                        printf("\nОшибка: Необходимо ввести число\n");
+                    }
+
+                    break;
+                
+                case 3:
+                    printf("\nИнформация о функции\n");
+                    printf("\nФормула функции: 2*x^3-2*x^2-x+8\n");
+                    printf("\nФормула первообразной: x^4/2-2*x^3/3-x^2/2+8*x\n");
+                    printf("\nИнтервал локализации корня: [-2; -1]\n");
+                    printf("\nЗначение корня функции: %.6f\n", root);
+                    break;
+                
+                case 4:
+                    printf("\nЧисленный расчет интеграла\n");
+                    if (hasLimits == 1 && hasStep == 1)
+                    {
+                        printf("a = %f, b = %f, h = %f\n", a, b, h);
+                        numerical = trapezia(&a, &b, &h);
+                        printf("\nЗначение численного расчета интеграла: %.6f\n", numerical);
+                        hasCalculation = 1;
+                    }
+                    else
+                    {
+                        printf("\nОшибка: Сначала введите пределы и шаг\n");
+                    }
+                    break;
+                
+                case 5:
+                    printf("\nТочный расчет интеграла\n");
+                    if (hasLimits)
+                    {
+                        printf("a = %f, b = %f\n", a, b);
+                        exact = integral(a,b);
+                        printf("\nЗначение точного расчета интеграла: %.6f\n", exact);
+                        hasExact = 1;
+                    }
+                    else
+                    {
+                        printf("\nОшибка: Сначала введите пределы\n");
+                    }
+                    break;
+                
+                case 6:
+                    printf("\nОценка погрешности\n");
+                    if (hasCalculation && hasExact)
+                    {
+                        printf("exact = %f, numerical = %f\n", exact, numerical);
+                        
+                        absError = absoluteError(exact, numerical);
+                        printf("\nЗначение абсолютной погрешности: %.6f\n", absError);
+                        
+                        otnError = otnositError(exact, numerical);
+                        if (otnError >= 0)
+                        {
+                            printf("\nЗначение относительной погрешности: %.6f%%\n", otnError);
+                        }
+                    }
+                    else
+                    {
+                        printf("\nОшибка: Сначала выполните расчеты интеграла\n");
+                    }
+                    break;
+                
+                case 7:
+                    running = 0;
+                    break;
+
+                default:
+                    break;
+            }
+
+            if (choice != 7)
+            {
+                printf("\nНажмитe BackSpace для возврата в меню...");
+
+                while (_getch() != 8)
+                {
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+\end{minted}
+
+\begin{figure}[h]
+    \centering
+
+    \includegraphics[width=0.45\textwidth]{menu.png}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{limits.png}
+
+    \vspace{5mm}
+
+    \includegraphics[width=0.45\textwidth]{info.png}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{trapezia.png}
+
+    \vspace{5mm}
+
+    \includegraphics[width=0.45\textwidth]{error.png}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{integral.png}
+
+    \caption{Результаты работы программы}
+\end{figure}
+
+\end{document}
